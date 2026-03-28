@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Aduamex - Comercio Internacional y Aduanas</title>
+  <meta name="description" content="Blog de Aduamex: Guías, noticias y consejos sobre importación, exportación, trámites aduaneros y comercio internacional en México.">
+  <link rel="canonical" href="https://adua-mex.com/blog/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+World:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00C4CC;
+      --primary-dark: #00A8B2;
+      --white: #FFFFFF;
+      --gray-50: #F9FAFB;
+      --gray-100: #F3F4F6;
+      --gray-200: #E5E7EB;
+      --gray-300: #D1D5DB;
+      --gray-400: #9CA3AF;
+      --gray-500: #6B7280;
+      --gray-600: #4B5563;
+      --gray-700: #374151;
+      --gray-800: #1F2937;
+      --gray-900: #111827;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Helvetica World', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--white);
+      color: var(--gray-900);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .logo span { color: var(--gray-900); }
+
+    nav a { text-decoration: none; color: var(--gray-600); font-weight: 500; font-size: 0.9rem; margin-left: 2rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--white);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero p { opacity: 0.95; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+    .blog-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .blog-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 30px rgba(0, 196, 204, 0.15);
+      transform: translateY(-3px);
+    }
+
+    .blog-card-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    }
+
+    .blog-card-body { padding: 1.5rem; }
+
+    .blog-card-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      margin-bottom: 0.75rem;
+    }
+
+    .blog-card-category {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .blog-card h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      line-height: 1.4;
+    }
+
+    .blog-card p {
+      font-size: 0.95rem;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .blog-card { animation: fadeIn 0.5s ease forwards; }
+    .blog-grid .blog-card:nth-child(1) { animation-delay: 0.05s; }
+    .blog-grid .blog-card:nth-child(2) { animation-delay: 0.1s; }
+    .blog-grid .blog-card:nth-child(3) { animation-delay: 0.15s; }
+    .blog-grid .blog-card:nth-child(4) { animation-delay: 0.2s; }
+    .blog-grid .blog-card:nth-child(5) { animation-delay: 0.25s; }
+    .blog-grid .blog-card:nth-child(6) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="../" class="logo">Adua<span>mex</span></a>
+      <nav>
+        <a href="../#servicios">Servicios</a>
+        <a href="../#faq">FAQ</a>
+        <a href="../#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Blog de Comercio Internacional</h1>
+    <p>Guías prácticas, noticias y consejos sobre importación, exportación y trámites aduaneros</p>
+  </section>
+
+  <div class="blog-container">
+    <a href="../" class="back-link">← Volver al inicio</a>
+    <div class="blog-grid">
+      <a href="importacion-vehiculos-2025.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Vehículos</span>
+            <span>15 Marzo 2025</span>
+          </div>
+          <h2>Guía Completa para Importar Vehículos en 2025</h2>
+          <p>Todo lo que necesitas saber sobre impuestos, requisitos y trámites para traer tu auto del extranjero legalmente.</p>
+        </div>
+      </a>
+
+      <a href="lotes-china-mexico.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">China</span>
+            <span>12 Marzo 2025</span>
+          </div>
+          <h2>Cómo Importar Lotes de China Rentablemente</h2>
+          <p>Estrategias probadas para importar mercancía de China minimizando costos y evitando errores que pueden costar caro.</p>
+        </div>
+      </a>
+
+      <a href="marcas-premium-mexico.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Moda</span>
+            <span>8 Marzo 2025</span>
+          </div>
+          <h2>Importar Marcas Premium a México: Requisitos Legales</h2>
+          <p>Guía sobre cómo importar ropa y accesorios de diseñador respetando la propiedad intelectual y las regulaciones aduaneras.</p>
+        </div>
+      </a>
+
+      <a href="articulo-4.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Aduanas</span>
+            <span>5 Marzo 2025</span>
+          </div>
+          <h2>Depósito Fiscal: Ventajas para Importadores</h2>
+          <p>Conoce cómo el régimen de depósito fiscal puede mejorar tu flujo de efectivo y reducir costos en tus operaciones.</p>
+        </div>
+      </a>
+
+      <a href="articulo-5.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">T-MEC</span>
+            <span>1 Marzo 2025</span>
+          </div>
+          <h2>Cómo Aprovechar el T-MEC para Reducir Aranceles</h2>
+          <p>El nuevo tratado comercial abre oportunidades. Aprende a certificar el origen de tus productos y ahorrar hasta un 100% en aranceles.</p>
+        </div>
+      </a>
+
+      <a href="articulo-6.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Vehículos</span>
+            <span>26 Febrero 2025</span>
+          </div>
+          <h2>Homologación de Vehículos Importados: Paso a Paso</h2>
+          <p>Todo lo que necesitas para homologar tu vehículo importado y circular legalmente en México sin problemas.</p>
+        </div>
+      </a>
+
+      <a href="articulo-7.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Logística</span>
+            <span>22 Febrero 2025</span>
+          </div>
+          <h2>Contenedor Completo vs Consolidado: Cuál Conviene</h2>
+          <p>Comparativa detallada para elegir el tipo de envío desde China que mejor se adapte a tu negocio y presupuesto.</p>
+        </div>
+      </a>
+
+      <a href="articulo-8.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Lujo</span>
+            <span>18 Febrero 2025</span>
+          </div>
+          <h2>Cómo Importar Relojes de Lujo a México</h2>
+          <p>El mercado de relojes de alta gama está en auge. Guía completa para importar joyería y relojes premium legalmente.</p>
+        </div>
+      </a>
+
+      <a href="articulo-9.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Trámites</span>
+            <span>14 Febrero 2025</span>
+          </div>
+          <h2>Pedimento Complementario: Cuándo y Cómo Usarlo</h2>
+          <p>Errores en la clasificación arancelaria ocurren. Aprende cuándo puedes corregir con un pedimento complementario.</p>
+        </div>
+      </a>
+
+      <a href="articulo-10.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">China</span>
+            <span>10 Febrero 2025</span>
+          </div>
+          <h2>Alibaba, 1688 y Made-in-China: Dónde Comprar Mejor</h2>
+          <p>Comparativa de plataformas de compra en China: comisiones, confiabilidad y tips para no caer en estafas.</p>
+        </div>
+      </a>
+
+      <a href="articulo-11.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Vehículos</span>
+            <span>6 Febrero 2025</span>
+          </div>
+          <h2>Autos Japoneses en México: Los Más Buscados</h2>
+          <p>Análisis de los vehículos japoneses más importados a México y por qué siguen dominando el mercado.</p>
+        </div>
+      </a>
+
+      <a href="articulo-12.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Moda</span>
+            <span>2 Febrero 2025</span>
+          </div>
+          <h2>Franquicias de Moda: Cómo Importar y Distribuir</h2>
+          <p>El negocio de la moda importa. Guía para establecer relaciones con marcas internacionales y distribuir en México.</p>
+        </div>
+      </a>
+
+      <a href="articulo-13.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Aduanas</span>
+            <span>29 Enero 2025</span>
+          </div>
+          <h2>Regla 3a de Valor: Evita Problemas con el SAT</h2>
+          <p>La correcta determinación del valor en aduana es crucial. Conoce las 6 reglas de valor y cómo aplicarlas.</p>
+        </div>
+      </a>
+
+      <a href="articulo-14.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">China</span>
+            <span>25 Enero 2025</span>
+          </div>
+          <h2>Productos Prohibidos y Restringidos desde China</h2>
+          <p>Lista actualizada de productos que no puedes importar a México y cómo regularizar mercancía si está detenida.</p>
+        </div>
+      </a>
+
+      <a href="articulo-15.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Negocios</span>
+            <span>21 Enero 2025</span>
+          </div>
+          <h2>Importar para Reventa: Estructura Legal Óptima</h2>
+          <p>RFC, visas, SAT y agente aduanal: cómo estructurar tu empresa para importar y revender legalmente en México.</p>
+        </div>
+      </a>
+
+      <a href="articulo-16.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Vehículos</span>
+            <span>17 Enero 2025</span>
+          </div>
+          <h2>Auto Americano vs Japonés vs Coreano: Comparativa</h2>
+          <p>Cuál conviene importar según tu presupuesto: análisis de precios, aranceles y costos de mantenimiento.</p>
+        </div>
+      </a>
+
+      <a href="articulo-17.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Logística</span>
+            <span>13 Enero 2025</span>
+          </div>
+          <h2>Incoterms 2025: Guía para Importadores</h2>
+          <p>Dominic贸 el significado de los Incoterms y negocia mejores precios de flete con tus proveedores internacionales.</p>
+        </div>
+      </a>
+
+      <a href="articulo-18.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Lujo</span>
+            <span>9 Enero 2025</span>
+          </div>
+          <h2>Bolsos de Diseñador: Cómo Identificar Autenticidad</h2>
+          <p>El mercado de lujo está plagado de falsificaciones. Tips para verificar autenticidad y no caer en trampas.</p>
+        </div>
+      </a>
+
+      <a href="articulo-19.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">Aduanas</span>
+            <span>5 Enero 2025</span>
+          </div>
+          <h2>Multas Aduaneras: Cómo Evitarlas y Qué Hacer</h2>
+          <p>Conoce las infracciones más comunes que derivan en multas y cómo recourse si ya te multaron.</p>
+        </div>
+      </a>
+
+      <a href="articulo-20.html" class="blog-card">
+        <div class="blog-card-image"></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-category">China</span>
+            <span>1 Enero 2025</span>
+          </div>
+          <h2>Tendencias de Productos Chinos para Vender en México</h2>
+          <p>Análisis de los productos de China con mayor margen de ganancia para revender en el mercado mexicano en 2025.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
